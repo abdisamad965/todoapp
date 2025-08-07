@@ -1,66 +1,104 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f0f4f8;
+  background: linear-gradient(135deg, #fceabb, #f8b500);
+  min-height: 100vh;
   display: flex;
   justify-content: center;
+  align-items: center;
   padding: 2rem;
 }
 
 .container {
-  background: #ffffff;
+  background: #fff;
   padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   width: 100%;
   max-width: 400px;
 }
 
 h1 {
   text-align: center;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.todo-input {
+  display: flex;
+  gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
-form {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 1rem;
-}
-
-input {
+input[type="text"] {
   flex: 1;
-  padding: 0.5rem;
+  padding: 0.7rem;
+  border-radius: 0.5rem;
   border: 1px solid #ccc;
-  border-radius: 5px;
+  font-size: 1rem;
 }
 
 button {
-  background-color: #4caf50;
-  color: white;
+  padding: 0.7rem 1rem;
+  background: #f8b500;
   border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  border-radius: 0.5rem;
   cursor: pointer;
+  transition: background 0.3s;
 }
 
 button:hover {
-  background-color: #45a049;
+  background: #e0a100;
 }
 
 ul {
   list-style: none;
-  padding: 0;
 }
 
 li {
+  background: #f9f9f9;
+  padding: 0.7rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.5rem;
   display: flex;
   justify-content: space-between;
-  background: #f9f9f9;
-  padding: 0.6rem;
-  margin-bottom: 0.5rem;
-  border-radius: 5px;
+  align-items: center;
 }
 
+li span {
+  flex: 1;
+}
+
+li button {
+  background: red;
+  border: none;
+  color: white;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+li button:hover {
+  background: darkred;
+}
 li.completed {
   text-decoration: line-through;
-  color: gray;
+  color: #aaa;
+}
+li.completed button {
+  background: #28a745;
+}
+li.completed button:hover {
+  background: #218838;
+}
+li.completed span {
+  text-decoration: line-through;
+  color: #aaa;
 }

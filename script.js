@@ -1,57 +1,27 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("todo-form");
-  const input = document.getElementById("todo-input");
-  const list = document.getElementById("todo-list");
+document.addEventListener("DOMContentLoaded", function () {
+  const taskInput = document.getElementById("taskInput");
+  const addBtn = document.getElementById("addBtn");
+  const taskList = document.getElementById("taskList");
 
-  loadTodos();
+  addBtn.addEventListener("click", addTask);
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const task = input.value.trim();
-    if (task !== "") {
-      addTodo(task);
-      input.value = "";
-      saveTodos();
-    }
-  });
+  function addTask() {
+    const taskText = taskInput.value.trim();
+    if (taskText === "") return;
 
-  list.addEventListener("click", (e) => {
-    if (e.target.tagName === "BUTTON") {
-      e.target.parentElement.remove();
-      saveTodos();
-    } else if (e.target.tagName === "LI") {
-      e.target.classList.toggle("completed");
-      saveTodos();
-    }
-  });
-
-  function addTodo(task) {
     const li = document.createElement("li");
-    li.textContent = task;
-    const delBtn = document.createElement("button");
-    delBtn.textContent = "❌";
-    li.appendChild(delBtn);
-    list.appendChild(li);
-  }
 
-  function saveTodos() {
-    const todos = [];
-    list.querySelectorAll("li").forEach((li) => {
-      todos.push({
-        text: li.firstChild.textContent,
-        completed: li.classList.contains("completed"),
-      });
-    });
-    localStorage.setItem("todos", JSON.stringify(todos));
-  }
+    const span = document.createElement("span");
+    span.textContent = taskText;
 
-  function loadTodos() {
-    const saved = localStorage.getItem("todos");
-    if (saved) {
-      JSON.parse(saved).forEach(({ text, completed }) => {
-        addTodo(text);
-        if (completed) list.lastChild.classList.add("completed");
-      });
-    }
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.onclick = () => li.remove();
+
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
+    taskList.appendChild(li);
+
+    taskInput.value = "";
   }
 });
